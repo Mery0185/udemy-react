@@ -6,6 +6,12 @@ import Form from "../form/Form";
 import "./App.css";
 
 export default function App() {
+
+  const data = [
+    {name: "John", salary: 800, increase: true},
+    {name: "Ann", salary: 6000, increase: true},
+    {name: "Sam", salary: 1000, increase: false}
+  ]
   return (
     <div className="app">
       <AppInfo />
@@ -15,7 +21,7 @@ export default function App() {
         <Filter />
       </div>
 
-      <EmployersList />
+      <EmployersList data={data}/>
       <Form />
     </div>
   );
