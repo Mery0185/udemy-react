@@ -8,9 +8,9 @@ import "./App.css";
 export default function App() {
 
   const data = [
-    {name: "John", salary: 800, increase: true},
-    {name: "Ann", salary: 6000, increase: true},
-    {name: "Sam", salary: 1000, increase: false}
+    {name: "John", salary: 800, increase: true, id: 1, },
+    {name: "Ann", salary: 6000, increase: true, id: 2, },
+    {name: "Sam", salary: 1000, increase: false, id: 3, }
   ]
   return (
     <div className="app">

@@ -4,8 +4,10 @@ import "./EmployersList.css"
 export default function EmployersList({data}) {
 
   const elements = data.map(item => {
+
+    const {id, ...itemProps} = item;
     return (
-      <ListIitem  {...item}/>
+      <ListIitem key={id} {...itemProps}/>
     )
   })
   return (
