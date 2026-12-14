@@ -13,9 +13,9 @@ class App extends Component {
     super(props);
     this.state = {
         data: [
-            {name: "John", salary: 800, increase: true, id: 1, },
-            {name: "Ann", salary: 6000, increase: true, id: 2, },
-            {name: "Sam", salary: 1000, increase: false, id: 3, }
+            {name: "John", salary: 800, increase: true, like: true, id: 1, },
+            {name: "Ann", salary: 6000, increase: true, like: false, id: 2, },
+            {name: "Sam", salary: 1000, increase: false, like: false, id: 3, }
   ]
     }
     this.maxId = 4;
@@ -40,6 +40,7 @@ deleteItem = (id) => {
     name,
     salary,
     increase:false,
+    like: false,
     id: this.maxId++
   }
 this.setState(({data}) => {
@@ -48,12 +49,28 @@ this.setState(({data}) => {
     data: newArr
   }
 });
+}
 
- }
+  onToggleProp = (id, prop) => {
+
+  this.setState(({data}) => ({
+    data: data.map(item => {
+      if(item.id === id) {
+        return {...item, [prop]: !item [prop]}
+      }
+      return item;
+    })
+  }))
+  }
+
+
+ 
   render () {
+    const employees = this.state.data.length;
+    const increased = this.state.data.filter(item => item.increase).length;
    return (
     <div className="app">
-      <AppInfo />
+      <AppInfo employees={employees} increased={increased} />
 
       <div className="search-panel">
         <SearchPanel />
@@ -62,7 +79,8 @@ this.setState(({data}) => {
 
       <EmployersList 
       data={this.state.data}
-      onDelete={this.deleteItem}/>
+      onDelete={this.deleteItem}
+      onToggleProp={this.onToggleProp} />
       
       <Form onAdd={this.addItem}/>
     </div>

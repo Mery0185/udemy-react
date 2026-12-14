@@ -1,7 +1,7 @@
 import ListIitem from "../list-item/ListItem";
 import "./EmployersList.css"
 
-export default function EmployersList({data, onDelete}) {
+export default function EmployersList({data, onDelete, onToggleProp}) {
 
   const elements = data.map(item => {
 
@@ -10,7 +10,8 @@ export default function EmployersList({data, onDelete}) {
       <ListIitem 
       key={id} 
       {...itemProps}
-      onDelete={()=> onDelete(id)}/>
+      onDelete={()=> onDelete(id)}
+      onToggleProp={(e) => onToggleProp(id, e.currentTarget.getAttribute("data-toggle"))}/>
     )
   })
   return (
