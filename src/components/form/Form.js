@@ -1,5 +1,5 @@
 import { Component } from "react"
-import "./Form.css"
+import "./Form.scss"
 
 class Form extends Component {
 constructor(props) {
