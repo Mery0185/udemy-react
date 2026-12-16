@@ -2,13 +2,11 @@ import { Component } from "react"
 import "./Form.scss"
 
 class Form extends Component {
-constructor(props) {
-  super(props);
-  this.state = {
+   state = {
     name: "",
     salary: ""
   }
-}
+
 
 onValueChange = (e)=> {
   this.setState({
@@ -25,6 +23,12 @@ onSubmit = (e) => {
     salary: ""
   })
 }
+
+static onLog = () => {
+  console.log("Hey");
+}
+
+static logged = "on";
 
   render() {
     const {name, salary} = this.state;
@@ -54,5 +58,6 @@ onSubmit = (e) => {
   )  
 }
   }
- 
+ Form.onLog();
+ console.log(Form.logged)
 export default Form
